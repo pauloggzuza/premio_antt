@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Relatório Gráfico{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Relatório Gráfico</h2>
+    <p>Abaixo estão os gráficos para os cinco Projetos de destaque com as maiores notas finais, separados por prêmio.</p>
+    
+    {% for premio, img_data in graficos.items() %}
+        <h3>{{ premio }}</h3>
+        <img src="data:image/png;base64,{{ img_data }}" alt="Gráfico de Julgamento - {{ premio }}" class="img-fluid">
+        <hr>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de Medidas Cadastradas para Julgamento{% endblock %}
+
+{% block content %}
+<div class="container mt-0">
+    <h2 class="mb-4">Lista de Projetos Cadastrados para Julgamento</h2>
+    <form method="POST" id="julgamento_form" action="{{ url_for('julgamento.listagem_medidas') }}">
+        <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+            <table class="table table-bordered">
+                <thead class="thead-light">
+                    <tr>
+                        <th class="text-center" style="position: sticky; top: 0; background-color: white;">Status</th>
+                        <th class="text-center" style="position: sticky; top: 0; background-color: white;">Título</th>
+                        <th class="text-center" style="position: sticky; top: 0; background-color: white;">Categoria</th>
+                        <th class="text-center" style="position: sticky; top: 0; background-color: white;">Status</th>
+                        <th class="text-center" style="position: sticky; top: 0; background-color: white;">Notas Concedidas</th>
+                        <th class="text-center" style="position: sticky; top: 0; background-color: white;">Total de Pontos</th>
+                        <th class="text-center" style="position: sticky; top: 0; background-color: white;">Projeto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for medida in medidas %}
+                    <tr class="{{ 'julgado' if medida.julgamentos else 'nao-julgado' }}">
+                        <td class="text-center small-font">
+                            {% if not medida.julgamentos %}
+                            <input type="radio" name="medida_id" value="{{ medida.cd_seq_rl_medida_destaque }}">
+                            {% else %}
+                            <a href="{{ url_for('julgamento.detalhes_julgamento', medida_id=medida.cd_seq_rl_medida_destaque) }}" class="status nota-final">Julgado</a>
+                            {% endif %}
+                        </td>
+                        <td class="small-font">{{ medida.ds_titulo_medida }}</td>
+                        <td class="small-font">{{ medida.categoria.ds_categoria }}</td>
+                        <td class="small-font">{{ 'Julgado' if medida.julgamentos else 'Não Julgado' }}</td>
+                        <td class="small-font">
+                            {% if medida.julgamentos %}
+                            {% for julgamento in medida.julgamentos %}
+                            Resultado Obtido: <span class="nota-final">{{ julgamento.nu_resultado_obtido }}</span><br>
+                            Replicabilidade: <span class="nota-final">{{ julgamento.nu_grau_replicabilidade }}</span><br>
+                            Eficiência Recursos: <span class="nota-final">{{ julgamento.nu_eficiencia_recursos }}</span><br>
+                            Inovação: <span class="nota-final">{{ julgamento.nu_grau_inovacao }}</span><br>
+                            {% endfor %}
+                            {% else %}
+                            -
+                            {% endif %}
+                        </td>
+                        <td class="text-center small-font">
+                            {% if medida.julgamentos %}
+                            <span class="nota-final">{{ medida.julgamentos[0].nu_nota_final }}</span>
+                            {% else %}
+                            -
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            <!-- Botão para gerar PDF do projeto -->
+                            <!-- Botão de gerar PDF com ícone -->
+                            <a href="{{ url_for('julgamento.gerar_pdf', medida_id=medida.cd_seq_rl_medida_destaque) }}" target="_blank" class="btn btn-secondary">
+                            <i class="bi bi-file-earmark-pdf"></i> Gerar PDF
+                            </a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <button type="submit" class="btn btn-primary">Selecionar</button>
+    </form>
+</div>
+{% endblock %}

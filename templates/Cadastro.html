@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Medidas de Destaque - ANTT</title>
+    <!-- Incluindo Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Estilos personalizados -->
+    <style>
+        body {
+            background-color: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-top: 56px; /* Ajuste este valor de acordo com a altura da navbar */
+        }
+        .navbar {
+            background-color: #0056b3;
+        }
+        .navbar-brand, .navbar-text {
+            color: #fff;
+            font-weight: bold;
+        }
+        .sidebar {
+            min-height: 100vh;
+            background-color: #343a40;
+            padding-top: 20px;
+        }
+        .sidebar a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+        }
+        .sidebar a:hover {
+            background-color: #0056b3;
+        }
+        .content {
+            flex: 1;
+            margin-left: 220px;
+            padding: 20px;
+        }
+        .form-group label {
+            font-weight: bold;
+        }
+        .btn-primary {
+            background-color: #0056b3;
+            border: none;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+            border: none;
+        }
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #f8f9fa;
+            border-top: 1px solid #e7e7e7;
+        }
+        .footer img {
+            height: 30px;
+        }
+        .footer span {
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar superior -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <a class="navbar-brand navbar-text" href="#">Prêmio ANTT - Destaques 2024</a>
+        <span class="navbar-text ml-auto">
+            Bem vindo usuário, Lorem ipsum dolor.
+        </span>
+    </nav>
+    
+    <!-- Sidebar e conteúdo principal -->
+    <div class="d-flex">
+        <div class="sidebar">
+            <a href="#">Página Inicial</a>
+            <a href="#">Solicitação</a>
+            <a href="#">Demanda</a>
+            <a href="#">Marcos Planejados</a>
+            <a href="#">Marcos para Faturamento</a>
+            <a href="#">Faturamento</a>
+        </div>
+        
+        <div class="content">
+            <h2>Cadastro de Medidas de Destaque - ANTT</h2>
+            <form method="POST">
+                <!-- Conteúdo do formulário -->
+                <button type="submit" class="btn btn-primary">Cadastrar</button>
+                <button type="reset" class="btn  btn-limpar">Limpar</button><br><br><br><br>
+            </form>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <div class="footer">
+        <img src="{{ url_for('static', filename='image/logo-sutec.png') }}" alt="SUTEC">
+        <!--span>Atualização Lorem ipsum dolor, feita em 08/08/2018</span-->
+        <img src="{{ url_for('static', filename='image/logo-antt.png') }}" alt="ANTT">
+    </div>
+
+    <!-- Incluindo scripts JS do Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

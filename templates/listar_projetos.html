@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Meus Projetos Cadastrados{% endblock %}
+
+{% block content %}
+<h2>Projetos Cadastrados</h2>
+
+{% if projetos %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Título do Projeto</th>
+            <th>Descrição</th>
+            <th>Data de Início</th>
+            <th>Data de Implementação</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for projeto in projetos %}
+        <tr>
+            <td>{{ projeto.ds_titulo_medida }}</td>
+            <td>{{ projeto.ds_descricao_medida }}</td>
+
+            
+            <td>{{ projeto.dt_inicio.strftime('%d/%m/%Y') if projeto.dt_inicio else 'N/A' }}</td>
+            <td>{{ projeto.dt_implementacao.strftime('%d/%m/%Y') if projeto.dt_implementacao else 'N/A' }}</td>
+            
+
+            <td>
+                <a href="{{ url_for('cadastro.editar_projeto', projeto_id=projeto.cd_seq_rl_medida_destaque) }}" class="btn btn-primary">Editar</a>
+                <a href="{{ url_for('cadastro.excluir_projeto', projeto_id=projeto.cd_seq_rl_medida_destaque) }}" class="btn btn-danger" onclick="return confirm('Tem certeza que deseja excluir este projeto?')">Excluir</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% else %}
+    <p>Você ainda não cadastrou nenhum projeto.</p>
+{% endif %}
+
+<a href="{{ url_for('cadastro.cadastro_home') }}" class="btn btn-success">Cadastrar Novo Projeto</a>
+{% endblock %}

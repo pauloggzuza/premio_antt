@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Medidas de Destaque - ANTT</title>
+     <!-- Incluindo Bootstrap -->
+     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+     <!-- Incluindo jQuery e Inputmask -->
+     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/5.0.7-beta.1/jquery.inputmask.min.js"></script>
+  
+    <!-- Estilos personalizados -->
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .navbar {
+            background-color: #0056b3;
+        }
+        .navbar-brand, .navbar-text {
+            color: #fff;
+            font-weight: bold;
+        }
+        .sidebar {
+            min-height: 100vh;
+            background-color: #343a40;
+            padding-top: 20px;
+        }
+        .sidebar a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+        }
+        .sidebar a:hover {
+            background-color: #0056b3;
+        }
+        .content {
+            margin-left: 220px;
+            padding: 20px;
+        }
+        .form-group label {
+            font-weight: bold;
+        }
+        .btn-primary {
+            background-color: #0056b3;
+            border: none;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+            border: none;
+        }
+        .error-message {
+            color: red;
+            display: none;
+        }
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #f8f9fa;
+            border-top: 1px solid #e7e7e7;
+        }
+        .footer img {
+            height: 30px;
+        }
+        .footer span {
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+        
+</head>
+<body>
+    <!-- Navbar superior -->
+    <nav class="navbar navbar-expand-lg ">
+        <a class=" navbar-brand navbar-text" href="#">Prêmio ANTT - Destaques 2024</a>
+        <span class="navbar-text ml-auto">
+            Bem vindo usuário, Lorem ipsum dolor.
+        </span>
+    </nav>
+    
+    <!-- Sidebar e conteúdo principal -->
+    <div class="d-flex">
+        <!--div class="sidebar">
+            <a href="#">Página Inicial</a>
+            <a href="#">Solicitação</a>
+            <a href="#">Demanda</a>
+            <a href="#">Marcos Planejados</a>
+            <a href="#">Marcos para Faturamento</a>
+            <a href="#">Faturamento</a>
+        </div-->
+        
+        <div class="content">
+            <h2>Cadastro de Projetos - ANTT</h2>
+            <form method="POST">
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="premio">Selecione o prêmio</label><br>
+                        <select id="premio" name="premio" required>
+                            <option selected>Escolha...</option>
+                            {% for premio in premios %}
+                                <option value="{{ premio[0] }}">{{ premio[1] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="categoria">Selecione a categoria</label>
+                        <select id="categoria" name="categoria" required>
+                            <option selected>Escolha...</option>
+                            {% for categoria in categorias %}
+                                <option value="{{ categoria[0] }}">{{ categoria[1] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="concessionaria">Informe o nome da concessionária</label><br>
+                        <select id="concessionaria" name="concessionaria" required>
+                            <option selected>Escolha...</option>
+                            {% for concessionaria in concessionarias %}
+                                <option value="{{ concessionaria[0] }}">{{ concessionaria[1] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="responsavel_cnpj">CNPJ da Concessionária</label>
+                        <input type="text" class="form-control" id="responsavel_cnpj" name="responsavel_cnpj" maxlength="18" oninput="mascaraCNPJ(this)">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="responsavel_nome">Nome completo do responsável</label>
+                        <input type="text" class="form-control" id="responsavel_nome" name="responsavel_nome">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="responsavel_cpf">CPF do responsável</label>
+                        <input type="text" class="form-control" id="responsavel_cpf" name="responsavel_cpf" maxlength="14" oninput="mascaraCPF(this)">
+                     </div>
+                    
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="email_responsavel">E-mail</label>
+                        <input type="email" class="form-control" id="email_responsavel" name="email_responsavel" required>
+                        <span class="error-message" id="email_error">Por favor, insira um e-mail válido.</span>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="telefone_responsavel">Telefone (Com DDD)</label>
+                        <input type="text" class="form-control" id="telefone_responsavel" name="telefone_responsavel" maxlength="15" oninput="mascaraTelefone(this)">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <label for="equipe_principal">Membros da equipe principal</label>
+                        <textarea id="equipe_principal" name="equipe_principal" class="form-control"></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <label for="titulo_medida">Título da medida de destaque</label>
+                        <input type="text" class="form-control" id="titulo_medida" name="titulo_medida">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <label for="descricao_medida">Breve descrição</label>
+                        <textarea id="descricao_medida" name="descricao_medida" class="form-control"></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="data_inicio">Data de início da execução</label>
+                        <input type="date" class="form-control" id="data_inicio" name="data_inicio">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="data_implementacao">Data de implementação</label>
+                        <input type="date" class="form-control" id="data_implementacao" name="data_implementacao">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <label for="justificativa_medida">Justificativa da medida</label>
+                        <textarea id="justificativa_medida" name="justificativa_medida" class="form-control"></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <label for="relevancia_medida">Relevância da medida</label>
+                        <textarea id="relevancia_medida" name="relevancia_medida" class="form-control"></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <label for="inovacao_medida">Inovação da medida</label>
+                        <textarea id="inovacao_medida" name="inovacao_medida" class="form-control"></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <label for="eficiencia_recursos">Utilização eficiente dos recursos</label>
+                        <textarea id="eficiencia_recursos" name="eficiencia_recursos" class="form-control"></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <label for="grau_replicabilidade">Grau de replicabilidade</label>
+                        <textarea id="grau_replicabilidade" name="grau_replicabilidade" class="form-control"></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <label for="barreiras_encontradas">Barreiras encontradas</label>
+                        <textarea id="barreiras_encontradas" name="barreiras_encontradas" class="form-control"></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <label for="barreiras_vencidas">Barreiras vencidas</label>
+                        <textarea id="barreiras_vencidas" name="barreiras_vencidas" class="form-control"></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <label for="fatores_sucesso">Fatores de sucesso</label>
+                        <textarea id="fatores_sucesso" name="fatores_sucesso" class="form-control"></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-12">
+                        <label for="video_url">URL do vídeo</label>
+                        <input type="url" class="form-control" id="video_url" name="video_url">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Cadastrar</button>
+                <button type="reset" class="btn btn-secondary">Limpar</button>
+            </form>
+        </div>
+    </div>
+    <!-- Rodapé -->
+    <div class="footer">
+        <img src="{{ url_for('static', filename='image/logo-sutec.png') }}" alt="SUTEC">
+        <!--span>Atualização Lorem ipsum dolor, feita em 08/08/2018</span-->
+        <img src="{{ url_for('static', filename='image/logo-antt.png') }}" alt="ANTT">
+    </div>
+ <!-- Script para aplicar a máscara de CPF manualmente -->
+ <script>
+    function mascaraCPF(input) {
+            let value = input.value;
+            value = value.replace(/\D/g, ""); // Remove tudo o que não é dígito
+            if (value.length > 11) {
+                value = value.slice(0, 11); // Limita o CPF a 11 dígitos
+            }
+            value = value.replace(/(\d{3})(\d)/, "$1.$2"); // Coloca o primeiro ponto
+            value = value.replace(/(\d{3})(\d)/, "$1.$2"); // Coloca o segundo ponto
+            value = value.replace(/(\d{3})(\d{1,2})$/, "$1-$2"); // Coloca o hífen
+            input.value = value;
+        }
+
+    function mascaraCNPJ(input) {
+            let value = input.value;
+            value = value.replace(/\D/g, ""); // Remove tudo o que não é dígito
+            if (value.length > 14) {
+                value = value.slice(0, 14); // Limita o CNPJ a 14 dígitos
+            }
+            value = value.replace(/(\d{2})(\d)/, "$1.$2"); // Coloca o primeiro ponto
+            value = value.replace(/(\d{3})(\d)/, "$1.$2"); // Coloca o segundo ponto
+            value = value.replace(/(\d{3})(\d)/, "$1/$2"); // Coloca a barra
+            value = value.replace(/(\d{4})(\d{1,2})$/, "$1-$2"); // Coloca o hífen
+            input.value = value;
+        }
+        function mascaraTelefone(input) {
+            let value = input.value;
+            value = value.replace(/\D/g, ""); // Remove tudo o que não é dígito
+            if (value.length <= 10) { // Formato (99) 9999-9999 ou (99) 333-3333
+                value = value.replace(/(\d{2})(\d)/, "($1) $2"); // Coloca os parênteses no DDD
+                value = value.replace(/(\d{4})(\d)/, "$1-$2"); // Coloca o hífen depois dos 4 primeiros dígitos
+            } else if (value.length <= 11) { // Formato (99) 99999-9999
+                value = value.replace(/(\d{2})(\d)/, "($1) $2"); // Coloca os parênteses no DDD
+                value = value.replace(/(\d{5})(\d)/, "$1-$2"); // Coloca o hífen depois dos 5 primeiros dígitos
+            }
+            input.value = value;
+        }
+        document.getElementById('email_responsavel').addEventListener('blur', function() {
+            const emailField = this;
+            const errorMessage = document.getElementById('email_error');
+
+            if (!emailField.checkValidity()) {
+                errorMessage.style.display = 'block';
+            } else {
+                errorMessage.style.display = 'none';
+            }
+        });
+</script>
+
+<!-- Incluindo scripts JS do Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

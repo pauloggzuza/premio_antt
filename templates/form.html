@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Medidas de Destaque - ANTT</title>
+</head>
+<body>
+    <h1>Cadastro de Medidas de Destaque - ANTT</h1>
+    <form method="POST">
+        <label for="premio">Selecione o prêmio:</label>
+        <select id="premio" name="premio" required>
+            {% for premio in premios %}
+                <option value="{{ premio[0] }}">{{ premio[1] }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <label for="categoria">Selecione a categoria:</label>
+        <select id="categoria" name="categoria" required>
+            {% for categoria in categorias %}
+                <option value="{{ categoria[0] }}">{{ categoria[1] }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <label for="concessionaria">Informe o nome da concessionária:</label>
+        <select id="concessionaria" name="concessionaria" required>
+            {% for concessionaria in concessionarias %}
+                <option value="{{ concessionaria[0] }}">{{ concessionaria[1] }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <label for="responsavel_nome">Nome completo do responsável:</label>
+        <input type="text" id="responsavel_nome" name="responsavel_nome" required><br><br>
+
+        <label for="responsavel_cpf">CPF do responsável:</label>
+        <input type="text" id="responsavel_cpf" name="responsavel_cpf" required><br><br>
+
+        <label for="email_responsavel">E-mail:</label>
+        <input type="email" id="email_responsavel" name="email_responsavel" required><br><br>
+
+        <label for="telefone_responsavel">Telefone (Com DDD):</label>
+        <input type="text" id="telefone_responsavel" name="telefone_responsavel" required><br><br>
+
+        <label for="equipe_principal">Membros da equipe principal:</label>
+        <textarea id="equipe_principal" name="equipe_principal" required></textarea><br><br>
+
+        <label for="titulo_medida">Título da medida de destaque:</label>
+        <input type="text" id="titulo_medida" name="titulo_medida" required><br><br>
+
+        <label for="descricao_medida">Breve descrição:</label>
+        <textarea id="descricao_medida" name="descricao_medida" required></textarea><br><br>
+
+        <label for="data_inicio">Data de início da execução:</label>
+        <input type="date" id="data_inicio" name="data_inicio" required><br><br>
+
+        <label for="data_implementacao">Data de implementação:</label>
+        <input type="date" id="data_implementacao" name="data_implementacao" required><br><br>
+
+        <label for="justificativa_medida">Justificativa da medida:</label>
+        <textarea id="justificativa_medida" name="justificativa_medida" required></textarea><br><br>
+
+        <label for="relevancia_medida">Relevância da medida:</label>
+        <textarea id="relevancia_medida" name="relevancia_medida" required></textarea><br><br>
+
+        <label for="inovacao_medida">Inovação da medida:</label>
+        <textarea id="inovacao_medida" name="inovacao_medida" required></textarea><br><br>
+
+        <label for="eficiencia_recursos">Utilização eficiente dos recursos:</label>
+        <textarea id="eficiencia_recursos" name="eficiencia_recursos" required></textarea><br><br>
+
+        <label for="grau_replicabilidade">Grau de replicabilidade:</label>
+        <textarea id="grau_replicabilidade" name="grau_replicabilidade" required></textarea><br><br>
+
+        <label for="barreiras_encontradas">Barreiras encontradas:</label>
+        <textarea id="barreiras_encontradas" name="barreiras_encontradas" required></textarea><br><br>
+
+        <label for="barreiras_vencidas">Barreiras vencidas:</label>
+        <textarea id="barreiras_vencidas" name="barreiras_vencidas" required></textarea><br><br>
+
+        <label for="fatores_sucesso">Fatores de sucesso:</label>
+        <textarea id="fatores_sucesso" name="fatores_sucesso" required></textarea><br><br>
+
+        <label for="video_url">URL do vídeo:</label>
+        <input type="url" id="video_url" name="video_url"><br><br>
+
+        <input type="submit" value="Enviar">
+    </form>
+</body>
+</html>

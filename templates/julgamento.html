@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Julgamento de Medidas{% endblock %}
+
+{% block content %}
+<div class="container mt-">
+    <h2 class="mb-4">Julgar Projeto: {{ medida.ds_titulo_medida }}</h2>
+
+<!-- Mostrar os arquivos anexados -->
+<h4>Arquivos Anexados</h4>
+    <ul>
+        {% for arquivo in medida.arquivos %}
+            <li>
+                 <a href="{{ url_for('download_file', filename=arquivo.ds_arquivo) }}" target="_blank">{{ arquivo.ds_arquivo }}</a>
+
+            </li>
+        {% else %}
+            <li>Nenhum arquivo anexado.</li>
+        {% endfor %}
+    </ul>
+
+    <!-- Mostrar o URL do vídeo -->
+    <h4>URL do Projeto</h4>
+    <p>
+        {% if medida.ds_video_url %}
+            <a href="{{ medida.ds_video_url }}" target="_blank">Clique aqui para acessar a URL do Projeto</a>
+        {% else %}
+            Nenhum link foi enviado.
+        {% endif %}
+    </p>
+
+
+
+
+    <form method="POST" id="julgamento_form" action="{{ url_for('julgamento.detalhes_julgamento', medida_id=medida.cd_seq_rl_medida_destaque) }}">
+        <div class="form-row">
+            <div class="form-group col-md-3 d-flex flex-column align-items-center">
+                <label for="resultado_obtido" title="ℹ️ Notas válidas de 1 a 10. Não são permitidas notas fracionadas ou nota zero." class="text-center">Resultado Obtido<br>Notas (1 a 10)</label>
+                <input type="number" step="1" min="1" max="10" class="form-control text-center" id="resultado_obtido" name="resultado_obtido" required>
+            </div>
+            <div class="form-group col-md-3 d-flex flex-column align-items-center">
+                <label for="grau_replicabilidade" title="ℹ️ Notas válidas de 1 a 10. Não são permitidas notas fracionadas ou nota zero." class="text-center">Grau de Replicabilidade<br>Notas (1 a 10)</label>
+                <input type="number" step="1" min="1" max="10" class="form-control text-center" id="grau_replicabilidade" name="grau_replicabilidade" required>
+            </div>
+            <div class="form-group col-md-3 d-flex flex-column align-items-center">
+                <label for="eficiencia_recursos" title="ℹ️ Notas válidas de 1 a 10. Não são permitidas notas fracionadas ou nota zero." class="text-center">Utilização Eficiente dos Recursos<br>Notas (1 a 10)</label>
+                <input type="number" step="1" min="1" max="10" class="form-control text-center" id="eficiencia_recursos" name="eficiencia_recursos" required>
+            </div>
+            <div class="form-group col-md-3 d-flex flex-column align-items-center">
+                <label for="grau_inovacao" title="ℹ️ Notas válidas de 1 a 10. Não são permitidas notas fracionadas ou nota zero." class="text-center">Grau de Inovação<br>Notas (1 a 10)</label>
+                <input type="number" step="1" min="1" max="10" class="form-control text-center" id="grau_inovacao" name="grau_inovacao" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="comentarios">Comentários</label>
+            <textarea class="form-control" id="comentarios" name="comentarios"></textarea>
+        </div>
+        <button type="submit" id="submit_button" class="btn btn-success">Enviar Julgamento</button>
+    </form>
+</div>
+
+{% endblock %}

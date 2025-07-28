@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sistema V.1{% endblock %}</title>
+    <!-- Incluindo Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Incluindo jQuery e Inputmask -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/5.0.7-beta.1/jquery.inputmask.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+
+    <!-- Estilos personalizados -->
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding-top: 30px;
+        }
+        .content {
+            margin-left: 220px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+        .form-container {
+            max-height: calc(100vh - 60px);
+            overflow-y: auto;
+        }
+        .fixed-title {
+            background-color: #f8f9fa;
+            color: #000;
+            z-index: 999;
+            position: fixed;
+            top: 60px;
+            left: 250px;
+            width: calc(100% - 250px);
+            padding: 10px 15px;
+            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .content h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .navbar {
+            background-color: #0056b3;
+            color: #fff;
+            z-index: 1000;
+            font-weight: bold;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 0 15px;
+            margin: 0;
+            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-brand, .navbar-text {
+            color: #fff;
+            font-weight: bold;
+        }
+        .sidebar {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 100;
+            padding: 48px 0 0;
+            background-color: #fcfdfe;
+        }
+        .sidebar a {
+            color: #0a0a0a;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+        }
+        .sidebar a:hover {
+            background-color: #97c7ef;
+        }
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #f8f9fa;
+            border-top: 1px solid #e7e7e7;
+            position: fixed;
+            width: calc(100% - 220px);
+            bottom: 0;
+            left: 220px;
+        }
+        .footer img {
+            height: 30px;
+        }
+        .footer span {
+            font-size: 12px;
+            color: #888;
+        }
+        .form-group label {
+            font-weight: bold;
+        }
+        .btn-primary {
+            background-color: #0056b3;
+            border: none;
+        }
+        .btn-secondary {
+            background-color: #007bff;
+            border: none;
+        }
+        .error-message {
+            color: red;
+            display: none;
+        }
+        .small-font {
+            font-size: 11px;
+        }
+        .nota-final {
+            font-weight: bold;
+            color: #007bff;
+        }
+        .nao-julgado {
+            font-weight: bold;
+            color: #ff5900;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .d-block {
+            display: block;
+        }
+        .modal-content {
+            background-color: green;
+            color: white;
+        }
+        .modal-title, .modal-body, .modal-footer button {
+            font-weight: bold;
+        }
+        .remove-button {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .remove-button:hover {
+            background-color: #ff1a1a;
+        }
+        button.btn-limpar {
+            background-color: #65a6f5;
+            color: #0d0c0c;
+            border: 1px solid #ccc;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        button.btn-limpar:hover {
+            background-color: #d0e7fb;
+            border-color: #b3d1f5;
+        }
+        .error-message.active {
+            display: block;
+            color: white;
+            background-color: red;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body padding-top: 60px;>
+    <!-- Navbar superior -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <a class="navbar-brand navbar-text" href="{{ url_for('index') }}">&nbsp;&nbsp;Sistema de Gestão do PRÊMIO ANTT - DESTAQUES 2024</a>
+        <span class="navbar-text ml-auto">
+            Bem-vindo usuário {{ session['nome_usuario'] }}, {{ session['perfil'] }}.&nbsp;&nbsp;
+            <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm">Sair</a>&nbsp;&nbsp;
+        </span>
+    </nav>
+
+    <div class="sidebar form-container">
+        <div class="logo-section">
+            <img src="{{ url_for('static', filename='image/icon-antt.png') }}" alt="Sigma Logo" style="width: 200px; height: auto;">
+        </div>
+        
+        {% if session.get('perfil') == 'Julgador' %}
+            <a class="nav-link" href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i>&nbsp;Página Inicial</a>
+            <a href="{{ url_for('julgamento.listagem_medidas') }}"><i class="fas fa-gavel"></i>&nbsp;Julgamento</a>
+        {% elif session.get('perfil') == 'Master' %}
+            <a class="nav-link" href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i>&nbsp;Página Inicial</a>
+            <a href="{{ url_for('cadastro.cadastro_home') }}"><i class="fas fa-pencil-alt"></i>&nbsp;Cadastro</a>
+            <a href="{{ url_for('julgamento.listagem_medidas') }}"><i class="fas fa-gavel"></i>&nbsp;Julgamento</a>
+            <a href="{{ url_for('relatorio_pdf.relatorio_julgamento') }}" target="_blank"><i class="fas fa-file-pdf"></i>&nbsp;Relatórios - Projetos</a>
+            <a href="{{ url_for('relatorio_grafico.relatorio_grafico') }}" target="_blank"><i class="fas fa-chart-line"></i>&nbsp;Resultados - Prêmios<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gráficos</a>
+            <a class="nav-link" href="{{ url_for('cadastro_usuario') }}">Cadastrar Usuário</a>
+        {% elif session.get('perfil') == 'Diretor' %}
+            <a class="nav-link" href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i>&nbsp;Página Inicial</a>
+            <a href="{{ url_for('relatorio_grafico.relatorio_grafico') }}" target="_blank"><i class="fas fa-chart-line"></i>&nbsp;Resultados - Prêmios<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gráficos</a>
+        {% elif session.get('perfil') == 'Gerente' %}
+            <a class="nav-link" href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i>&nbsp;Página Inicial</a>
+            <a href="{{ url_for('relatorio_pdf.relatorio_julgamento') }}" target="_blank"><i class="fas fa-file-pdf"></i>&nbsp;Relatórios - Projetos</a>
+            <a href="{{ url_for('relatorio_grafico.relatorio_grafico') }}" target="_blank"><i class="fas fa-chart-line"></i>&nbsp;Resultados - Prêmios<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gráficos</a>
+        {% else %}
+            <a class="nav-link" href="{{ url_for('dashboard') }}"><i class="fas fa-home"></i>&nbsp;Página Inicial</a>
+            <a href="{{ url_for('cadastro.cadastro_home') }}"><i class="fas fa-pencil-alt"></i>&nbsp;Cadastro</a>
+        {% endif %}
+    </div>
+    
+    <!-- Conteúdo Principal -->
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Modal de sucesso -->
+    <div class="modal fade" id="successModal" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalLabel">Sucesso</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <span id="modalMessage"></span>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <div class="footer">
+        <img src="{{ url_for('static', filename='image/logo-sutec.png') }}" alt="SUTEC">
+        <!--span>Atualização Lorem ipsum dolor, feita em 08/08/2018</span-->
+        <img src="{{ url_for('static', filename='image/logo-antt.png') }}" alt="ANTT">
+    </div>
+
+    <!-- Scripts JS -->
+    <script>
+    // Manipula o histórico do navegador para alterar a URL
+    window.history.pushState({}, "", "/");
+
+    // Função para mostrar o modal de sucesso
+    function showModal(title) {
+            document.getElementById("modalMessage").textContent = `Projeto--> "${title}" gravado com sucesso!`;
+            $('#successModal').modal('show');
+            $('#successModal').on('hidden.bs.modal', function () {
+                redirectUser();
+            });
+            setTimeout(function () {
+                $('#successModal').modal('hide');
+                redirectUser();
+            }, 3000);
+        }
+
+        function redirectUser() {
+            const action = document.querySelector("form").getAttribute("action");
+
+            if (action.includes("/julgamento")) {
+                window.location.href = '/julgamento/listagem_medidas';
+            } else if (action.includes("/cadastro_usuario")) {
+                 window.location.href = '/cadastro_usuario';
+            } else {
+                window.location.href = '/dashboard';
+            }
+        }
+    
+        document.querySelector("form").addEventListener("submit", function(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+
+            const projectTitle = formData.get('titulo_medida');
+
+
+            fetch(form.action, {
+                method: form.method,
+                body: formData,
+            })
+            .then(response => {
+                const contentType = response.headers.get("content-type");
+                if (contentType && contentType.includes("application/json")) {
+                    return response.json();
+                } else {
+                    throw new Error("Resposta não é JSON");
+                }
+            })
+            .then(data => {
+                if (data.success) {
+                    // Se houver uma URL de redirecionamento, redirecione
+                    if (data.redirect_url) {
+                        window.location.href = data.redirect_url;  // Redireciona diretamente
+                    }
+                } else {
+                    alert(data.message || "Ocorreu um erro ao tentar salvar o projeto.");
+                }
+            })
+            .catch(error => {
+                console.error("Erro:", error);
+                alert("Ocorreu um erro ao tentar salvar o projeto. Detalhes: " + error.message);
+            });
+        });
+
+/*
+
+document.querySelector("form").addEventListener("submit", function(event) {
+    event.preventDefault();
+    const form = event.target;
+    const formData = new FormData(form);
+
+    fetch(form.action, {
+        method: form.method,
+        body: formData,
+    })
+    .then(response => {
+        const contentType = response.headers.get("content-type");
+        if (contentType && contentType.includes("application/json")) {
+            return response.json();
+        } else {
+            throw new Error("Resposta não é JSON");
+        }
+    })
+    .then(data => {
+        if (data.success) {
+            // Após o sucesso do cadastro, carregar a lista de usuários
+            carregarUsuarios();
+            showModal('Usuário cadastrado com sucesso!');
+        } else {
+            alert(data.message || "Ocorreu um erro ao tentar cadastrar o usuário.");
+        }
+    })
+    .catch(error => {
+        console.error("Erro", error);
+                alert("Ocorreu um erro ao tentar salvar o projeto. Detalhes: " + error.message);
+            });
+        });
+
+
+*/
+
+    function mascaraCPF(input) {
+        let value = input.value;
+        value = value.replace(/\D/g, "");
+        if (value.length > 11) {
+            value = value.slice(0, 11);
+        }
+        value = value.replace(/(\d{3})(\d)/, "$1.$2");
+        value = value.replace(/(\d{3})(\d)/, "$1.$2");
+        value = value.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+        input.value = value;
+    }
+
+    function mascaraCNPJ(input) {
+        let value = input.value;
+        value = value.replace(/\D/g, "");
+        if (value.length > 14) {
+            value = value.slice(0, 14);
+        }
+        value = value.replace(/(\d{2})(\d)/, "$1.$2");
+        value = value.replace(/(\d{3})(\d)/, "$1.$2");
+        value = value.replace(/(\d{3})(\d)/, "$1/$2");
+        value = value.replace(/(\d{4})(\d{1,2})$/, "$1-$2");
+        input.value = value;
+    }
+
+    function mascaraTelefone(input) {
+        let value = input.value;
+        value = value.replace(/\D/g, "");
+        if (value.length <= 10) {
+            value = value.replace(/(\d{2})(\d)/, "($1) $2");
+            value = value.replace(/(\d{4})(\d)/, "$1-$2");
+        } else if (value.length <= 11) {
+            value = value.replace(/(\d{2})(\d)/, "($1) $2");
+            value = value.replace(/(\d{5})(\d)/, "$1-$2");
+        }
+        input.value = value;
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const emailField = document.getElementById('email_responsavel');
+        if (emailField) {
+            emailField.addEventListener('blur', function() {
+                const errorMessage = document.getElementById('email_error');
+                if (!emailField.checkValidity()) {
+                    errorMessage.style.display = 'block';
+                } else {
+                    errorMessage.style.display = 'none';
+                }
+            });
+        }
+
+        const cpfField = document.getElementById('responsavel_cpf');
+        if (cpfField) {
+            cpfField.addEventListener('input', function() {
+                mascaraCPF(this);
+            });
+        }
+
+        const cnpjField = document.getElementById('cnpj');
+        if (cnpjField) {
+            cnpjField.addEventListener('input', function() {
+                mascaraCNPJ(this);
+            });
+        }
+
+        const telefoneField = document.getElementById('telefone_responsavel');
+        if (telefoneField) {
+            telefoneField.addEventListener('input', function() {
+                mascaraTelefone(this);
+            });
+        }
+    });
+
+    const dataTransfer = new DataTransfer();
+
+    document.getElementById('files').addEventListener('change', function(event) {
+        const files = event.target.files;
+
+        for (let i = 0; i < files.length; i++) {
+            dataTransfer.items.add(files[i]);
+        }
+
+        updateFileList();
+    });
+
+    function updateFileList() {
+        const fileList = document.getElementById('fileList');
+        fileList.innerHTML = '';
+
+        for (let i = 0; i < dataTransfer.files.length; i++) {
+            const listItem = document.createElement('li');
+            listItem.textContent = dataTransfer.files[i].name;
+
+            const removeButton = document.createElement('button');
+            removeButton.textContent = 'Remover';
+            removeButton.className = 'remove-button';
+            removeButton.addEventListener('click', function() {
+                removeFile(i);
+            });
+
+            listItem.appendChild(removeButton);
+            fileList.appendChild(listItem);
+        }
+
+        document.getElementById('files').files = dataTransfer.files;
+    }
+
+    function removeFile(index) {
+        dataTransfer.items.remove(index);
+        updateFileList();
+    }
+
+    function formatarCNPJ(cnpj) {
+        cnpj = cnpj.replace(/\D/g, "");
+        cnpj = cnpj.replace(/^(\d{2})(\d)/, "$1.$2");
+        cnpj = cnpj.replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3");
+        cnpj = cnpj.replace(/\.(\d{3})(\d)/, ".$1/$2");
+        cnpj = cnpj.replace(/(\d{4})(\d)/, "$1-$2");
+        return cnpj;
+    }
+
+    function preencherCNPJ() {
+        var select = document.getElementById("concessionaria");
+        var concessionaria_id = select.value;
+        if (concessionaria_id) {
+            fetch(`/cadastro/get_cnpj/${concessionaria_id}`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("cnpj").value = formatarCNPJ(data.nu_cnpj);
+                })
+                .catch(error => {
+                    console.error('Erro ao buscar o CNPJ:', error);
+                    document.getElementById("cnpj").value = '';
+                });
+        } else {
+            document.getElementById("cnpj").value = '';
+        }
+    }
+
+    document.getElementById("cnpj").addEventListener("input", function() {
+        this.value = formatarCNPJ(this.value);
+    });
+
+    document.addEventListener("DOMContentLoaded", function() {
+        var dataInicioField = document.getElementById("data_inicio");
+        var dataImplementacaoField = document.getElementById("data_implementacao");
+
+        function validarData(inputField) {
+            inputField.addEventListener("change", function() {
+                var [year, month] = this.value.split("-");
+                year = parseInt(year, 10);
+
+                if (year > 2024) {
+                    alert("O ano selecionado não pode ser maior que 2024.");
+                    this.value = ''; // Limpa o campo de entrada
+                }
+            });
+        }
+
+        if (dataInicioField) {
+            validarData(dataInicioField);
+        }
+
+        if (dataImplementacaoField) {
+            validarData(dataImplementacaoField);
+        }
+    });
+
+    document.getElementById('julgamento_form').addEventListener('submit', function(event) {
+        event.preventDefault(); // Previne o envio tradicional do formulário
+        const form = this;
+        const submitButton = document.getElementById('submit_button');
+        submitButton.disabled = true; // Desativa o botão para evitar múltiplos cliques
+
+        const formData = new FormData(form);
+
+        fetch(form.action, {
+            method: form.method,
+            body: formData
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Erro na requisição');
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                // Redireciona para a URL retornada
+                if (data.redirect_url) {
+                    window.location.href = data.redirect_url;
+                } else {
+                    alert('Redirecionamento não especificado.');
+                }
+            } else {
+                alert(data.message || 'Ocorreu um erro ao tentar salvar o julgamento.');
+                submitButton.disabled = false; // Reativa o botão caso haja erro
+            }
+        })
+        .catch(error => {
+            console.error('Erro ao enviar o formulário:', error);
+            alert('Ocorreu um erro ao tentar salvar o julgamento. Por favor, tente novamente.');
+            submitButton.disabled = false; // Reativa o botão caso haja erro
+        });
+    });
+
+ /// Função para carregar as concessionárias com base no prêmio selecionado
+function carregarConcessionarias() {
+    var premio_id = document.getElementById('premio').value;
+
+    if (!premio_id) {
+        return;
+    }
+
+    // Faz a requisição para buscar as concessionárias com base no prêmio
+    fetch(`/cadastro/get_concessionarias?premio_id=${premio_id}`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`Erro na requisição: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            const concessionariaSelect = document.getElementById('concessionaria');
+            concessionariaSelect.innerHTML = '<option value="" disabled selected>Escolha...</option>'; // Limpa as opções anteriores
+
+            if (data.length > 0) {
+                // Popula o select com as concessionárias retornadas
+                data.forEach(function(concessionaria) {
+                    const option = document.createElement('option');
+                    option.value = concessionaria.cd_seq_tb_concessionaria;
+                    option.textContent = concessionaria.no_nome_fantasia;
+                    concessionariaSelect.appendChild(option);
+                });
+            } else {
+                // Se não houver concessionárias disponíveis
+                const option = document.createElement('option');
+                option.value = '';
+                option.textContent = 'Nenhuma concessionária disponível';
+                concessionariaSelect.appendChild(option);
+            }
+        })
+        .catch(error => console.error('Erro ao buscar concessionárias:', error)); // Log de erro
+}
+
+// Garante que o DOM esteja carregado antes de adicionar os eventos
+document.addEventListener('DOMContentLoaded', function() {
+    var premioElement = document.getElementById('premio');
+
+    if (premioElement) {
+        // Adiciona o evento change ao select de prêmios
+        premioElement.addEventListener('change', carregarConcessionarias);
+    } else {
+        console.error("Elemento 'premio' não encontrado.");
+    }
+});
+
+function carregarUsuarios() {
+    fetch('/listar_usuarios', {
+        method: 'GET',
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            let tabelaUsuarios = document.getElementById('tabelaUsuarios');
+            tabelaUsuarios.innerHTML = '';  // Limpa a tabela antes de carregar
+
+            // Loop para adicionar cada usuário à tabela
+            data.usuarios.forEach(usuario => {
+                let row = `<tr>
+                    <td>${usuario.id}</td>
+                    <td>${usuario.nome}</td>
+                    <td>${usuario.email}</td>
+                </tr>`;
+                tabelaUsuarios.innerHTML += row;  // Adiciona a linha à tabela
+            });
+        } else {
+            alert('Erro ao carregar a lista de usuários.');
+        }
+    })
+    .catch(error => {
+        console.error('Erro:', error);
+        alert('Erro ao carregar a lista de usuários.');
+    });
+}
+
+</script>
+
+
+    <!-- Incluindo scripts JS do Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Página Inicial - ANTT{% endblock %}
+
+{% block content %}
+<div class="jumbotron text-center" style="padding: 1rem 0.5rem;">
+    <h1 class="display-5">Bem-vindo ao Sistema de Gestão do<br>PRÊMIO ANTT - DESTAQUES 2024</h1>
+    <p class="lead">Sistema desenvolvido para cadastrar, gerenciar e avaliar <br>as melhores práticas, projetos e iniciativas da infraestrutura rodoviária e ferroviária no Brasil.</p>
+</div>
+
+<div class="text-center" style="background-image: url('{{ url_for('static', filename='image/via03.png') }}'); background-size: cover; background-repeat: no-repeat; background-position: center; height: 70vh;">
+</div>
+{% endblock %}
